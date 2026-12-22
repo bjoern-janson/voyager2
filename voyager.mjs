@@ -165,7 +165,38 @@ export function open(root=home,dir=process.env.VOYAGER_HOME||join(root,'.voyager
 
     return packet;
   }
+  // Static, deterministic and independent of the local feedback log.
+  function brief(){
+    const lines=['# Voyager 2 | Single-file research brief','',
+      state.question,'',
+      'This snapshot contains the model, selected numerical evidence, limits and open work. No execution or other files are needed to review it. State fingerprint '+version+'.',''];
+    lines.push('Repository interface: an objective selects records using word overlap, curated phrases and optional local votes. Explicit IDs override ranking. Required assumptions and limits travel with findings or the request fails its byte budget. Votes affect retrieval only. Routing tests cover selected examples. Performance on unseen tasks is unknown.','');
+    for(const s of state.studies){
+      const data=outputs.get(s.id);
+      lines.push('## '+s.id+' | '+s.status,'',
+        'Units: '+s.units+'. Charged: '+s.costs_charged.join(', ')+'. Unpriced: '+s.costs_excluded.join(', ')+'.','');
+      if(s.brief)lines.push(s.brief,'');
+      for(const a of s.assumptions)lines.push('- '+a.id+' | '+a.text);
+      lines.push('',s.legend,'',Object.entries(s.parameters).map(([k,v])=>k+' = '+v).join(' · '),'');
+      const refs=new Set();
+      for(const c of s.claims){
+        const paths=[...c.evidence,...c.controls??[]];
+        paths.forEach(p=>refs.add(p));
+        lines.push('### '+c.id+' | '+c.scope,'',c.claim+' '+c.limit,'',
+          'Requires '+c.requires.join(', ')+'. Evidence '+c.evidence.join(', ')+
+          (c.controls?.length?' · Controls '+c.controls.join(', '):''),'');
+      }
+      lines.push('### Selected output from '+s.output,'','```json',
+        JSON.stringify(Object.fromEntries([...refs].map(p=>[p,point(data,p)])),null,0),
+        '```','','Reproduction: '+s.run+' · Output SHA-256: '+s.sha256.output,'');
+    }
+    for(const q of state.frontier)lines.push('## '+q.id+' | '+q.status,'',q.question,'',
+      'Depends on '+q.requires.join(', ')+'. Vary '+q.vary.join(', ')+'. Compare '+q.compare.join(' / ')+'.',
+      'Defeat condition: '+q.defeat,'');
+    return lines.join('\n');
+  }
   function verify(){
+    check(read('BRIEF.md').replaceAll('\r\n','\n')===brief(),'stale BRIEF.md');
     for(const s of state.studies){
       check(s.source.endsWith('.mjs'),'unsupported executable');
       const actual=execFileSync(process.execPath,[join(root,s.source)],{cwd:root,timeout:120000});
@@ -173,19 +204,20 @@ export function open(root=home,dir=process.env.VOYAGER_HOME||join(root,'.voyager
     }
     return {verified:state.studies.map(x=>x.id),version,nodes:nodes.size};
   }
-  return {ask,learn,verify};
+  return {ask,learn,brief,verify};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
     const [cmd='resume',...args]=process.argv.slice(2);
     const v=open();
     let result;
-    if(cmd==='verify')result=v.verify();
+    if(cmd==='brief')result=v.brief();
+    else if(cmd==='verify')result=v.verify();
     else if(cmd==='rate')result=v.learn(...args);
     else if(cmd==='resume')result=v.ask('resume',Number(args[0]??2400));
     else if(cmd==='ask')result=v.ask(args[0]??'',Number(args[1]??2400),args[2]==='--cold');
-    else throw Error('resume [bytes] | ask "objective" [bytes] [--cold] | rate "objective" ID useful|miss | verify');
-    process.stdout.write(json(result));
+    else throw Error('resume [bytes] | ask "objective" [bytes] [--cold] | rate "objective" ID useful|miss | brief | verify');
+    process.stdout.write(cmd==='brief'?result:json(result));
     if(result.status==='budget_too_small')process.exitCode=2;
   }catch(e){console.error(json({error:e.message.slice(0,300)}));process.exitCode=1}
 }

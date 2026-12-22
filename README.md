@@ -1,5 +1,7 @@
 # Voyager 2
 
+**Browser-only readers** · [Single-file brief](https://raw.githubusercontent.com/bjoern-janson/voyager2/main/BRIEF.md) · [GitHub view](BRIEF.md). One read covers the question, assumptions, findings, controls, limits and untested proposal. No code or extra requests required.
+
 **How can a system find out what its parts can do together when the act of testing them changes what they can do?**
 
 A successful pairing can conceal where a capability lives. It might travel with either participant or belong to the relationship. Even a perfect record of that pairing can leave the alternatives unresolved. The practical question is when resolving them would change the next allocation enough to pay for the experiment.

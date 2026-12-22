@@ -122,7 +122,8 @@
           "text": "Fresh groups share one rule. Only practice outcomes arrive before later allocations. Skills stay local. The planner knows the prior."
         }
       ],
-      "legend": "byFirst order A1,A2,B1,B2. greedy optimizes practice alone, myopic the current group, commit alternates probes then commits with best k, oracle knows the rule."
+      "legend": "byFirst order A1,A2,B1,B2. greedy optimizes practice alone, myopic the current group, commit alternates probes then commits with best k, oracle knows the rule.",
+      "brief": "Two operators A/B can use tools 1/2. Allocate practice before a forced swap. Maximize expected total successes by enumerating the finite decision tree. Direct practice improves the practiced pair. In the operator world, partial or full benefit also travels to the same operator's other tool. In the tool world it travels to the same tool's other operator. In the pair-only world nothing travels. Indirect benefits do not propagate further. Each outcome is a conditionally independent Bernoulli draw.\n\nB2 practices both previously unused components and covers whichever side A1 missed when transfer is full. Observing B2 alone cannot distinguish the worlds. A2 or B1 can reveal the rule probabilistically. Only the repeated experiment shares a hidden rule across groups. These calculations come from a centralized planner in a toy model. They do not measure real systems, LLM performance or general discovery ability."
     }
   ],
   "frontier": [
@@ -158,7 +159,8 @@
     "resume": [
       "Q01"
     ],
-    "verify": "node voyager.mjs verify"
+    "verify": "node voyager.mjs verify",
+    "static": "BRIEF.md"
   },
   "routes": [
     {

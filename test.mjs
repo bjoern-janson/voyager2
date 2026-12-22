@@ -72,3 +72,26 @@ test('rejects broken pointers, missing caveats, cycles and stale artifacts',t=>{
   writeFileSync(join(d,'results.json'),'{}');
   assert.throws(()=>open(d),/stale/);
 });
+test('browser snapshot embeds the evidence and stays independent of feedback',t=>{
+  const d=fixture(t),v=open(d),brief=v.brief();
+  assert.equal(brief,readFileSync(join(root,'BRIEF.md'),'utf8'));
+  const state=JSON.parse(readFileSync(join(d,'state.json'),'utf8'));
+  const blocks=[...brief.matchAll(/```json\n(.*?)\n```/gs)];
+  assert.equal(blocks.length,state.studies.length);
+  for(const [i,s] of state.studies.entries()){
+    const data=JSON.parse(readFileSync(join(d,s.output),'utf8'));
+    const embedded=JSON.parse(blocks[i][1]);
+    for(const a of s.assumptions)assert.ok(brief.includes(a.text));
+    for(const c of s.claims){
+      for(const field of [c.claim,c.scope,c.limit])assert.ok(brief.includes(field));
+      for(const path of [...c.evidence,...c.controls??[]]){
+        assert.deepEqual(embedded[path],path.slice(1).split('/').reduce((x,k)=>x[k],data));
+      }
+    }
+  }
+  for(const q of state.frontier)assert.ok(brief.includes(q.status)&&brief.includes(q.defeat));
+  v.learn('private feedback','S01.1','miss');
+  assert.equal(open(d).brief(),brief);
+  writeFileSync(join(d,'BRIEF.md'),'obsolete');
+  assert.throws(()=>open(d).verify(),/stale BRIEF/);
+});

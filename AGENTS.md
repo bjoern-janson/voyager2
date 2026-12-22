@@ -1,5 +1,7 @@
 # Voyager 2 | LLM entry point
 
+**Browser-only readers** · [Single-file brief](https://raw.githubusercontent.com/bjoern-janson/voyager2/main/BRIEF.md) · [GitHub view](BRIEF.md). One read covers the question, assumptions, findings, controls, limits and untested proposal. No code or extra requests required.
+
 Public repository. No prior conversation needed. Investigate how a system can discover useful configurations when testing changes the capabilities being tested.
 
 ## Start with the objective
@@ -57,3 +59,7 @@ When asked to extend a study, specify the information available to each policy, 
 Keep study IDs stable. Add new study files alongside existing ones, update the index and link the report. Record what changed, the key number with its comparator, the main limitation and the next unresolved decision. Keep private conversation and account details out of this public repository.
 
 For new evidence, add the source, output and SHA-256 fingerprints to the study. Use globally unique IDs like M03, S02.1 or Q02. Keep essential context in `requires`, optional neighbors in `related`, retrieval hints in `tags` or `routes`, and the default frontier in `interface.resume`. Keep assumptions small enough to fit with the claim. Update the index and evidence together. Run both checks and inspect a cold packet.
+
+## Maintain the browser snapshot
+
+After editing state or evidence, run `node voyager.mjs brief > BRIEF.md`, then `node --test test.mjs` and `node voyager.mjs verify`. Commit the generated snapshot with its sources. Keep study-specific explanations in the study's `brief` field. Review that prose against the experiment when assumptions change. The generator includes all indexed claims, limits, controls and questions, and copies each referenced result once. It ignores feedback. With no Node access, use the published snapshot directly.
