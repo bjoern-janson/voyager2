@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "voyager2",
   "entry": "AGENTS.md",
   "updated": "2026-12-22",
@@ -37,10 +37,18 @@
           "evidence": [
             "/cases/0"
           ],
-          "limit": "The ranking changes under weaker transfer or a skewed prior.",
+          "limit": "B2 loses under weaker transfer or a skewed prior. With H=3 and equal operator/tool odds conditional on transfer, it wins outright iff t(1-q) > 0.75.",
           "controls": [
             "/cases/2",
             "/cases/3"
+          ],
+          "requires": [
+            "M01"
+          ],
+          "tags": "weakest pair preparation B2 hedge swap information ranking transfer strength prior threshold sensitivity fragile failure boundary costs",
+          "related": [
+            "S01.2",
+            "S01.3"
           ]
         },
         {
@@ -48,9 +56,18 @@
           "scope": "two practice slots, default parameters",
           "claim": "Direct rehearsal matches the informed planner.",
           "evidence": [
-            "/cases/1"
+            "/cases/1",
+            "/summary"
           ],
-          "limit": "The grid is finite. No feedback gain in these cases is not a general impossibility result."
+          "limit": "The grid is finite. No feedback gain in these cases is not a general impossibility result.",
+          "requires": [
+            "M01"
+          ],
+          "tags": "two slots rehearsal oracle extra practice value perfect information budget direct opportunity",
+          "related": [
+            "S01.4",
+            "S01.1"
+          ]
         },
         {
           "id": "S01.3",
@@ -62,9 +79,50 @@
             "/afterA2",
             "/repeat/11"
           ],
-          "limit": "Independent redraws eliminate the benefit of carrying evidence across groups. This follows analytically and is not a simulated result."
+          "limit": "Independent redraws eliminate the benefit of carrying evidence across groups. This follows analytically and is not a simulated result.",
+          "requires": [
+            "M01",
+            "M02"
+          ],
+          "tags": "breakpoint five 5 four 4 switch repeated groups first probe diagnostic experiment learning feedback contingent after success failure A2 myopic trial commit information",
+          "related": [
+            "Q01",
+            "S01.1"
+          ]
+        },
+        {
+          "id": "S01.4",
+          "requires": [
+            "M01"
+          ],
+          "tags": "negative feedback useless grid sweep no gain search fixed schedule 1800",
+          "scope": "one group, 1 to 3 slots, 600 grid settings per slot count",
+          "claim": "Practice feedback never beat the best fixed schedule on this grid.",
+          "evidence": [
+            "/summary"
+          ],
+          "limit": "Finite grid only. Repeated groups share information across decisions.",
+          "related": [
+            "S01.2",
+            "S01.3"
+          ]
         }
-      ]
+      ],
+      "sha256": {
+        "source": "d858f239ec44da4d2ff84742d8e250e6ce4b1ffe138e4a9a54bd712332508c85",
+        "output": "7dc04b9eed272bdb789dba95da87ec2e1fa45daba71d885b49d6d87ec322febf"
+      },
+      "assumptions": [
+        {
+          "id": "M01",
+          "text": "A1 practiced. A fresh pair succeeds with probability .2, practiced .9. A practice job scores before improving the pair even on failure. Then A2 and B1 each do H frozen jobs. Defaults H=3, full transfer via operator/tool/pair only with probabilities .45/.45/.10."
+        },
+        {
+          "id": "M02",
+          "text": "Fresh groups share one rule. Only practice outcomes arrive before later allocations. Skills stay local. The planner knows the prior."
+        }
+      ],
+      "legend": "byFirst order A1,A2,B1,B2. greedy optimizes practice alone, myopic the current group, commit alternates probes then commits with best k, oracle knows the rule."
     }
   ],
   "frontier": [
@@ -84,7 +142,97 @@
         "infer persistence online"
       ],
       "defeat": "No net gain over the best eligible simple policy after costs.",
-      "protocol": "README.md#next-test"
+      "protocol": "README.md#next-test",
+      "requires": [
+        "S01.3"
+      ],
+      "tags": "next frontier extend persistence drift pooling reset delay observation cost learn across groups transfers evidence sharing rules change",
+      "related": [
+        "S01.4"
+      ]
+    }
+  ],
+  "interface": {
+    "ask": "node voyager.mjs ask \"<objective>\" 2400",
+    "unit": "UTF-8 bytes including newline",
+    "resume": [
+      "Q01"
+    ],
+    "verify": "node voyager.mjs verify"
+  },
+  "routes": [
+    {
+      "target": "S01",
+      "terms": [
+        "verify",
+        "replay",
+        "reproduce",
+        "reproduction",
+        "replicate",
+        "audit"
+      ]
+    },
+    {
+      "target": "S01.1",
+      "terms": [
+        "B2",
+        "weakest",
+        "worst pair",
+        "what breaks",
+        "counterexample"
+      ]
+    },
+    {
+      "target": "S01.2",
+      "terms": [
+        "second opportunity",
+        "another slot",
+        "two practice",
+        "twice",
+        "knowing the rule",
+        "extra rehearsal"
+      ]
+    },
+    {
+      "target": "S01.3",
+      "terms": [
+        "information worth",
+        "information pay",
+        "worth learning",
+        "how many groups",
+        "probe",
+        "fifth",
+        "5 groups",
+        "pay to learn",
+        "value of information"
+      ]
+    },
+    {
+      "target": "S01.4",
+      "terms": [
+        "negative result",
+        "failure to improve",
+        "feedback useless",
+        "grid",
+        "feedback never"
+      ]
+    },
+    {
+      "target": "Q01",
+      "terms": [
+        "rule changes",
+        "rule changes between",
+        "rules change",
+        "past experience",
+        "drift",
+        "nonstationary",
+        "unresolved",
+        "next",
+        "delayed",
+        "pool",
+        "transfer between",
+        "open problem"
+      ]
     }
   ]
 }

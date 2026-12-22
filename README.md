@@ -4,15 +4,20 @@
 
 A successful pairing can conceal where a capability lives. It might travel with either participant or belong to the relationship. Even a perfect record of that pairing can leave the alternatives unresolved. The practical question is when resolving them would change the next allocation enough to pay for the experiment.
 
-## Start here for LLMs
+## LLM interface
 
-Read [AGENTS.md](AGENTS.md) for the research workflow and [state.json](state.json) for the current claims, evidence pointers and open questions. These files supply the context needed to resume without chat history.
+```sh
+node voyager.mjs resume
+node voyager.mjs ask "what would disprove B2?" 1800
+node voyager.mjs ask "why switch at five groups?" 1800
+node voyager.mjs ask "what if the rule changes?" 2400
+```
 
-| Task | Read first |
-|---|---|
-| Understand the model and its assumptions | [Study 01](#study-01--preparing-for-a-swap) |
-| Audit a result | [Planner and checks](study01.mjs) · [Expected output](results.json) · [Verification command](AGENTS.md#verify-s01) |
-| Find the next unresolved question | [Q01 · Transfer between groups](#next-test) |
+Pass one objective and a UTF-8 byte budget. The compiler selects a focus, brings along its dependencies, then packs evidence, controls and related records as space allows. It refuses to truncate the required core. It emits JSON without calling a model or network service. Explicit IDs override ranking.
+
+[Agent workflow](AGENTS.md) · [Knowledge graph](state.json) · [Compiler](voyager.mjs) · [Routing and integrity tests](test.mjs) · [Planner](study01.mjs) · [Evidence](results.json)
+
+**Retrieval model.** Distinct matching words contribute the reciprocal of the number of matching candidates. Curated phrase matches add two. Local votes add signed word-set Jaccard similarity scaled by 1.25, capped in total at ±1.25 per candidate. This ranks relevance only. Feedback is optional and local. The tests exercise chosen examples and failure handling, without estimating quality on unseen objectives. The compiler reads all indexed artifacts locally, so the byte limit controls model input, not disk reads.
 
 **Current boundary.** S01 separates preparing a configuration from learning how it works. The value of learning depends on having later decisions that can use the evidence. Q01 asks how far that evidence travels when the mechanism changes between groups.
 

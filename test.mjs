@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,copyFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {open} from './voyager.mjs';
+const root=fileURLToPath(new URL('.',import.meta.url));
+function fixture(t){
+  const dir=mkdtempSync(join(tmpdir(),'voyager-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  for(const p of ['state.json','study01.mjs','results.json'])copyFileSync(join(root,p),join(dir,p));
+  return dir;
+}
+test('routing examples, including explicit IDs and out-of-scope abstention',t=>{
+  const v=open(fixture(t));
+  for (const [q,want] of Object.entries({
+    'why practice the weakest pair?':'S01.1','what would disprove B2?':'S01.1',
+    'does a second opportunity help?':'S01.2','two practice slots':'S01.2',
+    'when is information worth paying for?':'S01.3','why switch at five groups?':'S01.3',
+    'where was feedback useless?':'S01.4','negative result':'S01.4',
+    'resume':'Q01','what if the rule changes?':'Q01','test if past experience transfers':'Q01',
+    'how do I reproduce study 1?':'S01','S01.2 despite weakest pair':'S01.2'
+  })) assert.equal(v.ask(q).focus[0],want,q);
+  assert.equal(v.ask('lunar geology').status,'no_match');
+  assert.throws(()=>v.ask('S99'),/unknown ID/);
+});
+test('byte cap includes newline, preserves complete dependency closure or refuses',t=>{
+  const v=open(fixture(t));
+  for(const id of ['S01.1','S01.3','Q01','Q01 S01.1']){
+    const min=v.ask(id,128).need;
+    for(const b of [128,min-1,min,min+1,1400,2400,8000]){
+      const x=v.ask(id,b);
+      assert.ok(Buffer.byteLength(JSON.stringify(x)+'\n')<=b);
+      if(b<min){assert.equal(x.need,min);continue;}
+      assert.ok(x.records.M01);
+      if(id.includes('Q01'))assert.equal(x.records.Q01.status,'proposed_unrun');
+      if(id!=='S01.1')assert.ok(x.records.M02&&x.records['S01.3'].limit);
+      for(const r of Object.values(x.records))if(r.claim)assert.ok(r.scope&&r.limit&&r.evidence.length);
+    }
+  }
+  assert.throws(()=>v.ask('resume',NaN));
+  assert.equal(v.ask('resume').records['S01.3']['/repeat/4'].optimal,25.98862);
+  assert.equal(v.ask('S01.1').records['S01.1']['/cases/2'].t,.8);
+});
+test('persistent votes rerank a similar query without rewriting findings, pins or cold retrieval',t=>{
+  const d=fixture(t),q='feedback example',v=open(d),next='feedback example case';
+  const base=v.ask(next).focus[0],target=base==='S01.3'?'S01.4':'S01.3';
+  const original=v.ask(target);
+  v.learn(q,target,'useful');
+  const w=open(d);
+  assert.equal(w.ask(next).focus[0],target);
+  assert.equal(w.ask(next,2400,true).focus[0],base);
+  assert.deepEqual(w.ask(target).records[target],original.records[target]);
+  assert.ok(!readFileSync(join(d,'.voyager/feedback.jsonl'),'utf8').includes('example'));
+  w.learn(q,target,'miss');
+  assert.equal(w.ask(next).focus[0],base);
+  w.learn(q,target,'useful');
+  writeFileSync(join(d,'state.json'),readFileSync(join(d,'state.json'),'utf8')+'\n');
+  assert.equal(open(d).ask(next).focus[0],base);
+});
+test('rejects broken pointers, missing caveats, cycles and stale artifacts',t=>{
+  const d=fixture(t),path=join(d,'state.json'),raw=readFileSync(path,'utf8');
+  for(const [delta,error] of [[{requires:['Q01']},/cycle/],[{limit:''},/incomplete/],
+    [{evidence:['/repeat/1234']},/missing/],[{requires:['M99']},/unknown/]]){
+    const s=JSON.parse(raw);
+    Object.assign(s.studies[0].claims[2],delta);
+    writeFileSync(path,JSON.stringify(s));
+    assert.throws(()=>open(d),error);
+  }
+  writeFileSync(path,raw);
+  writeFileSync(join(d,'results.json'),'{}');
+  assert.throws(()=>open(d),/stale/);
+});
