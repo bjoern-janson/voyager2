@@ -4,6 +4,18 @@
 
 A successful pairing can conceal where a capability lives. It might travel with either participant or belong to the relationship. Even a perfect record of that pairing can leave the alternatives unresolved. The practical question is when resolving them would change the next allocation enough to pay for the experiment.
 
+## Start here for LLMs
+
+Read [AGENTS.md](AGENTS.md) for the research workflow and [state.json](state.json) for the current claims, evidence pointers and open questions. These files supply the context needed to resume without chat history.
+
+| Task | Read first |
+|---|---|
+| Understand the model and its assumptions | [Study 01](#study-01--preparing-for-a-swap) |
+| Audit a result | [Planner and checks](study01.mjs) · [Expected output](results.json) · [Verification command](AGENTS.md#verify-s01) |
+| Find the next unresolved question | [Q01 · Transfer between groups](#next-test) |
+
+**Current boundary.** S01 separates preparing a configuration from learning how it works. The value of learning depends on having later decisions that can use the evidence. Q01 asks how far that evidence travels when the mechanism changes between groups.
+
 ## Study 01 · Preparing for a swap
 
 Exploratory synthetic study, 2026-12-22. The originating question came from Bjarki. The model, calculations and interpretation are assistant-generated. We inspected results while refining the question. No empirical or priority claim.
