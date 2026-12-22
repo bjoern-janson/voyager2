@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "voyager2",
+  "entry": "AGENTS.md",
+  "updated": "2026-12-22",
+  "question": "How can a system discover useful configurations when testing changes the capabilities being tested?",
+  "studies": [
+    {
+      "id": "S01",
+      "status": "exploratory_synthetic",
+      "report": "README.md#study-01--preparing-for-a-swap",
+      "run": "node study01.mjs",
+      "source": "study01.mjs",
+      "output": "results.json",
+      "units": "expected successes, including practice",
+      "costs_charged": [
+        "practice opportunities"
+      ],
+      "costs_excluded": [
+        "planning",
+        "communication",
+        "storage"
+      ],
+      "parameters": {
+        "q": "prior probability of pair-only transfer",
+        "H": "frozen jobs per deployed pair",
+        "slots": "practice jobs per group",
+        "t": "fraction of the performance gap closed by indirect transfer",
+        "share": "operator fraction conditional on transfer",
+        "n": "fresh groups sharing one rule"
+      },
+      "claims": [
+        {
+          "id": "S01.1",
+          "scope": "one group, one practice slot, default prior and full transfer",
+          "claim": "B2 maximizes total output despite the lowest immediate return. Its practice outcome carries zero information about the rule.",
+          "evidence": [
+            "/cases/0"
+          ],
+          "limit": "The ranking changes under weaker transfer or a skewed prior.",
+          "controls": [
+            "/cases/2",
+            "/cases/3"
+          ]
+        },
+        {
+          "id": "S01.2",
+          "scope": "two practice slots, default parameters",
+          "claim": "Direct rehearsal matches the informed planner.",
+          "evidence": [
+            "/cases/1"
+          ],
+          "limit": "The grid is finite. No feedback gain in these cases is not a general impossibility result."
+        },
+        {
+          "id": "S01.3",
+          "scope": "one practice slot per fresh group, common hidden rule, deployment feedback withheld, 1 to 12 groups",
+          "claim": "The first informative choice becomes optimal at five groups.",
+          "evidence": [
+            "/repeat/3",
+            "/repeat/4",
+            "/afterA2",
+            "/repeat/11"
+          ],
+          "limit": "Independent redraws eliminate the benefit of carrying evidence across groups. This follows analytically and is not a simulated result."
+        }
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "id": "Q01",
+      "status": "proposed_unrun",
+      "question": "When does pooling evidence across groups cost more than it saves?",
+      "vary": [
+        "persistence of the hidden rule",
+        "feedback delay",
+        "observation cost"
+      ],
+      "compare": [
+        "reset each group",
+        "assume a shared rule",
+        "fixed trial count then commit",
+        "infer persistence online"
+      ],
+      "defeat": "No net gain over the best eligible simple policy after costs.",
+      "protocol": "README.md#next-test"
+    }
+  ]
+}
