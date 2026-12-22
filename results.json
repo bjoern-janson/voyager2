@@ -1,0 +1,326 @@
+{
+  "cases": [
+    {
+      "q": 0.1,
+      "H": 3,
+      "slots": 1,
+      "t": 1,
+      "share": 0.5,
+      "first": [
+        "B2"
+      ],
+      "byFirst": [
+        3.99,
+        4.76,
+        4.76,
+        5.18
+      ],
+      "greedy": 3.99,
+      "fixed": 5.18,
+      "adaptive": 5.18,
+      "oracle": 5.39
+    },
+    {
+      "q": 0.1,
+      "H": 3,
+      "slots": 2,
+      "t": 1,
+      "share": 0.5,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "byFirst": [
+        6.08,
+        6.43,
+        6.43,
+        6.22
+      ],
+      "greedy": 4.89,
+      "fixed": 6.43,
+      "adaptive": 6.43,
+      "oracle": 6.43
+    },
+    {
+      "q": 0.1,
+      "H": 3,
+      "slots": 1,
+      "t": 0.8,
+      "share": 0.5,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "byFirst": [
+        3.612,
+        4.508,
+        4.508,
+        4.424
+      ],
+      "greedy": 3.612,
+      "fixed": 4.508,
+      "adaptive": 4.508,
+      "oracle": 5.012
+    },
+    {
+      "q": 0.1,
+      "H": 3,
+      "slots": 1,
+      "t": 1,
+      "share": 0.9,
+      "first": [
+        "B1"
+      ],
+      "byFirst": [
+        3.99,
+        4.256,
+        5.264,
+        5.18
+      ],
+      "greedy": 3.99,
+      "fixed": 5.264,
+      "adaptive": 5.264,
+      "oracle": 5.39
+    },
+    {
+      "q": 0.5,
+      "H": 3,
+      "slots": 1,
+      "t": 1,
+      "share": 0.5,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "byFirst": [
+        3.15,
+        4.2,
+        4.2,
+        3.5
+      ],
+      "greedy": 3.15,
+      "fixed": 4.2,
+      "adaptive": 4.2,
+      "oracle": 4.55
+    },
+    {
+      "q": 0.1,
+      "H": 1,
+      "slots": 1,
+      "t": 1,
+      "share": 0.5,
+      "first": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "byFirst": [
+        1.93,
+        1.93,
+        1.93,
+        1.86
+      ],
+      "greedy": 1.93,
+      "fixed": 1.93,
+      "adaptive": 1.93,
+      "oracle": 1.93
+    },
+    {
+      "q": 0.1,
+      "H": 3,
+      "slots": 1,
+      "t": 0,
+      "share": 0.5,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "byFirst": [
+        2.1,
+        3.5,
+        3.5,
+        1.4
+      ],
+      "greedy": 2.1,
+      "fixed": 3.5,
+      "adaptive": 3.5,
+      "oracle": 3.5
+    }
+  ],
+  "summary": [
+    {
+      "slots": 1,
+      "cases": 600,
+      "uniqueB2": 36,
+      "feedbackWins": 0
+    },
+    {
+      "slots": 2,
+      "cases": 600,
+      "uniqueB2": 0,
+      "feedbackWins": 0
+    },
+    {
+      "slots": 3,
+      "cases": 600,
+      "uniqueB2": 0,
+      "feedbackWins": 0
+    }
+  ],
+  "repeat": [
+    {
+      "n": 1,
+      "first": [
+        "B2"
+      ],
+      "myopic": 5.18,
+      "bestK": 0,
+      "commit": 5.18,
+      "optimal": 5.18,
+      "oracle": 5.39
+    },
+    {
+      "n": 2,
+      "first": [
+        "B2"
+      ],
+      "myopic": 10.36,
+      "bestK": 0,
+      "commit": 10.36,
+      "optimal": 10.36,
+      "oracle": 10.78
+    },
+    {
+      "n": 3,
+      "first": [
+        "B2"
+      ],
+      "myopic": 15.54,
+      "bestK": 0,
+      "commit": 15.54,
+      "optimal": 15.54,
+      "oracle": 16.17
+    },
+    {
+      "n": 4,
+      "first": [
+        "B2"
+      ],
+      "myopic": 20.72,
+      "bestK": 0,
+      "commit": 20.72,
+      "optimal": 20.72,
+      "oracle": 21.56
+    },
+    {
+      "n": 5,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 25.9,
+      "bestK": 0,
+      "commit": 25.9,
+      "optimal": 25.98862,
+      "oracle": 26.95
+    },
+    {
+      "n": 6,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 31.08,
+      "bestK": 1,
+      "commit": 31.185,
+      "optimal": 31.342689,
+      "oracle": 32.34
+    },
+    {
+      "n": 7,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 36.26,
+      "bestK": 1,
+      "commit": 36.47,
+      "optimal": 36.710303,
+      "oracle": 37.73
+    },
+    {
+      "n": 8,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 41.44,
+      "bestK": 1,
+      "commit": 41.755,
+      "optimal": 42.081959,
+      "oracle": 43.12
+    },
+    {
+      "n": 9,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 46.62,
+      "bestK": 1,
+      "commit": 47.04,
+      "optimal": 47.456024,
+      "oracle": 48.51
+    },
+    {
+      "n": 10,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 51.8,
+      "bestK": 1,
+      "commit": 52.325,
+      "optimal": 52.831132,
+      "oracle": 53.9
+    },
+    {
+      "n": 11,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 56.98,
+      "bestK": 1,
+      "commit": 57.61,
+      "optimal": 58.207498,
+      "oracle": 59.29
+    },
+    {
+      "n": 12,
+      "first": [
+        "A2",
+        "B1"
+      ],
+      "myopic": 62.16,
+      "bestK": 1,
+      "commit": 62.895,
+      "optimal": 63.584342,
+      "oracle": 64.68
+    }
+  ],
+  "afterA2": [
+    {
+      "success": true,
+      "next": [
+        "B2"
+      ]
+    },
+    {
+      "success": false,
+      "next": [
+        "A2"
+      ]
+    }
+  ]
+}
