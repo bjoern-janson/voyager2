@@ -25,7 +25,7 @@ Pass one objective and a UTF-8 byte budget. The compiler selects a focus, brings
 
 ## Study 01 · Preparing for a swap
 
-Exploratory synthetic study, 2026-12-22. The originating question came from Bjarki. The model, calculations and interpretation are assistant-generated. We inspected results while refining the question. No empirical or priority claim.
+Exploratory synthetic study, 2026-12-22. The originating question came from bjarki. The model, calculations and interpretation are assistant-generated. We inspected results while refining the question. No empirical or priority claim.
 
 **Finding.** In one small system, practicing the weakest pair gives the highest expected output and conveys zero information about transfer. With a second practice opportunity, direct rehearsal eliminates the entire benefit of knowing the mechanism. With repeated fresh groups instead, the preferred first action changes at five groups. These are consequences of the specified rules.
 
