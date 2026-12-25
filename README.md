@@ -23,6 +23,18 @@ Pass one objective and a UTF-8 byte budget. The compiler selects a focus, brings
 
 **Current boundary.** S01 separates preparing a configuration from learning how it works. The value of learning depends on having later decisions that can use the evidence. Q01 asks how far that evidence travels when the mechanism changes between groups.
 
+## When experience changes what gets experienced next
+
+Conceptual note from bjarki · 2026-12-25 · Untested extension
+
+A burn from a hot stove might leave several traces at once. Someone may remember the event, anticipate pain and begin to notice the stove’s color or shape on unfamiliar appliances. If those cues prompt avoidance, the person may never encounter a cool surface that would challenge the association.
+
+**Experience can change which evidence becomes available to correct it.** A learner recalibrates what it notices, acts on those cues and thereby selects its next experiences. Two learners in the same kitchen can end up with different evidence about which surfaces are dangerous.
+
+In S01, practice changes capability even when the job fails. The outcome can also change the planner’s next choice. The model fixes which cues the planner can observe and how it interprets them. What happens if an outcome can change those too?
+
+One way to separate these effects would be to give two simulated learners the same initial experience, then let one choose encounters while the other receives a balanced sample. Vary color and shape independently of heat. With equal encounter budgets, test both on the same unfamiliar combinations. Does avoidance reduce immediate harm while preserving a mistaken association with a harmless cue?
+
 ## Study 01 · Preparing for a swap
 
 Exploratory synthetic study, 2026-12-22. The originating question came from bjarki. The model, calculations and interpretation are assistant-generated. We inspected results while refining the question. No empirical or priority claim.
