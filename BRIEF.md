@@ -2,7 +2,7 @@
 
 How can a system discover useful configurations when testing changes the capabilities being tested?
 
-This snapshot contains the model, selected numerical evidence, limits and open work. No execution or other files are needed to review it. State fingerprint f2f12b22f3655a4e.
+This snapshot contains the model, selected numerical evidence, limits and open work. No execution or other files are needed to review it. State fingerprint e7437987b857415c.
 
 Repository interface: an objective selects records using word overlap, curated phrases and optional local votes. Explicit IDs override ranking. Required assumptions and limits travel with findings or the request fails its byte budget. Votes affect retrieval only. Routing tests cover selected examples. Performance on unseen tasks is unknown.
 
@@ -52,6 +52,32 @@ Requires M01. Evidence /summary
 ```
 
 Reproduction: node study01.mjs · Output SHA-256: 7dc04b9eed272bdb789dba95da87ec2e1fa45daba71d885b49d6d87ec322febf
+
+## S02 | exploratory_synthetic
+
+Units: expected successes including practice. Charged: one practice slot. Unpriced: signal acquisition, planning, storage, communication.
+
+Ask whether transfer follows the operator. Practice B1 for yes and A2 for no. This policy is optimal for every H ≥ 1 and t from zero to one. With H > 1 and strictly partial transfer, the operator and tool worlds have different unique best actions, so grouping them loses value. See which-bit.md for the proof.
+
+- M03 | Use M01 with known H and t. An external answer arrives before practice without changing skills. A noisy detector says yes with probability .9 in its named world and .2 otherwise.
+
+none uses the best fixed choice. operator, tool and pair indicate the named world. oracle knows the rule. noisy uses the same three detectors in that order.
+
+H = jobs per deployed pair · t = fraction of indirect transfer
+
+### S02.1 | One group, one practice slot, free binary answer before practice
+
+At full transfer every nonconstant truthful binary question about the rule matches exact knowledge. At H=3 and t=0.8 the pair-only question captures 25% of the available gain. The operator and tool questions each capture 100%. The planner knows t. Noise breaks equivalence even at full transfer. No feasible sensor is established.
+
+Requires M01, M03. Evidence /full, /partial · Controls /grid
+
+### Selected output from results02.json
+
+```json
+{"/full":{"H":3,"t":1,"none":5.18,"operator":5.39,"tool":5.39,"pair":5.39,"oracle":5.39,"noisy":[5.285,5.285,5.243]},"/partial":{"H":3,"t":0.8,"none":4.508,"operator":5.012,"tool":5.012,"pair":4.634,"oracle":5.012,"noisy":[4.8608,4.8608,4.5878]},"/grid":{"settings":1010,"encodings":8080}}
+```
+
+Reproduction: node study02.mjs · Output SHA-256: 3d3fc63da90128fcddcc8f9cf24c31eb35e240e78729ee0fbf7f3321a048aad3
 
 ## Q01 | proposed_unrun
 

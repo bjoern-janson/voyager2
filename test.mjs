@@ -9,12 +9,13 @@ const root=fileURLToPath(new URL('.',import.meta.url));
 function fixture(t){
   const dir=mkdtempSync(join(tmpdir(),'voyager-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  for(const p of ['state.json','study01.mjs','results.json'])copyFileSync(join(root,p),join(dir,p));
+  for(const p of ['state.json','study01.mjs','results.json','study02.mjs','results02.json'])copyFileSync(join(root,p),join(dir,p));
   return dir;
 }
 test('routing examples, including explicit IDs and out-of-scope abstention',t=>{
   const v=open(fixture(t));
   for (const [q,want] of Object.entries({
+    'which bit is worth keeping?':'S02.1',
     'why practice the weakest pair?':'S01.1','what would disprove B2?':'S01.1',
     'does a second opportunity help?':'S01.2','two practice slots':'S01.2',
     'when is information worth paying for?':'S01.3','why switch at five groups?':'S01.3',
@@ -94,4 +95,17 @@ test('browser snapshot embeds the evidence and stays independent of feedback',t=
   assert.equal(open(d).brief(),brief);
   writeFileSync(join(d,'BRIEF.md'),'obsolete');
   assert.throws(()=>open(d).verify(),/stale BRIEF/);
+});
+
+test('S02 agrees with S01 fixed and informed baselines',t=>{
+  const d=fixture(t);
+  const read=p=>JSON.parse(readFileSync(join(d,p),'utf8'));
+  const {full,partial}=read('results02.json');
+  for(const row of [full,partial]){
+    const baseline=read('results.json').cases.find(c=>c.t===row.t && c.share===.5 && c.slots===1 && c.q===.1 && c.H===row.H);
+    assert.equal(row.none,baseline.fixed);
+    assert.equal(row.oracle,baseline.oracle);
+  }
+  assert.equal(full.pair,full.oracle);
+  assert.ok(Math.abs((partial.pair-partial.none)/(partial.oracle-partial.none)-.25)<1e-10);
 });

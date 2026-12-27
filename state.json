@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "voyager2",
   "entry": "AGENTS.md",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "question": "How can a system discover useful configurations when testing changes the capabilities being tested?",
   "studies": [
     {
@@ -124,6 +124,63 @@
       ],
       "legend": "byFirst order A1,A2,B1,B2. greedy optimizes practice alone, myopic the current group, commit alternates probes then commits with best k, oracle knows the rule.",
       "brief": "Two operators A/B can use tools 1/2. Allocate practice before a forced swap. Maximize expected total successes by enumerating the finite decision tree. Direct practice improves the practiced pair. In the operator world, partial or full benefit also travels to the same operator's other tool. In the tool world it travels to the same tool's other operator. In the pair-only world nothing travels. Indirect benefits do not propagate further. Each outcome is a conditionally independent Bernoulli draw.\n\nB2 practices both previously unused components and covers whichever side A1 missed when transfer is full. Observing B2 alone cannot distinguish the worlds. A2 or B1 can reveal the rule probabilistically. Only the repeated experiment shares a hidden rule across groups. These calculations come from a centralized planner in a toy model. They do not measure real systems, LLM performance or general discovery ability."
+    },
+    {
+      "id": "S02",
+      "status": "exploratory_synthetic",
+      "report": "which-bit.md",
+      "run": "node study02.mjs",
+      "source": "study02.mjs",
+      "output": "results02.json",
+      "units": "expected successes including practice",
+      "costs_charged": [
+        "one practice slot"
+      ],
+      "costs_excluded": [
+        "signal acquisition",
+        "planning",
+        "storage",
+        "communication"
+      ],
+      "parameters": {
+        "H": "jobs per deployed pair",
+        "t": "fraction of indirect transfer"
+      },
+      "claims": [
+        {
+          "id": "S02.1",
+          "scope": "One group, one practice slot, free binary answer before practice",
+          "claim": "At full transfer every nonconstant truthful binary question about the rule matches exact knowledge. At H=3 and t=0.8 the pair-only question captures 25% of the available gain. The operator and tool questions each capture 100%.",
+          "limit": "The planner knows t. Noise breaks equivalence even at full transfer. No feasible sensor is established.",
+          "evidence": [
+            "/full",
+            "/partial"
+          ],
+          "controls": [
+            "/grid"
+          ],
+          "requires": [
+            "M01",
+            "M03"
+          ],
+          "tags": "which bit binary signal detector sufficiency noisy sensor compression",
+          "related": [
+            "S01.1"
+          ]
+        }
+      ],
+      "sha256": {
+        "source": "fbed3dde217145433a61a9b0159e0ae081554e75ab2ad00f6fe555483814f2ce",
+        "output": "3d3fc63da90128fcddcc8f9cf24c31eb35e240e78729ee0fbf7f3321a048aad3"
+      },
+      "assumptions": [
+        {
+          "id": "M03",
+          "text": "Use M01 with known H and t. An external answer arrives before practice without changing skills. A noisy detector says yes with probability .9 in its named world and .2 otherwise."
+        }
+      ],
+      "legend": "none uses the best fixed choice. operator, tool and pair indicate the named world. oracle knows the rule. noisy uses the same three detectors in that order.",
+      "brief": "Ask whether transfer follows the operator. Practice B1 for yes and A2 for no. This policy is optimal for every H ≥ 1 and t from zero to one. With H > 1 and strictly partial transfer, the operator and tool worlds have different unique best actions, so grouping them loses value. See which-bit.md for the proof."
     }
   ],
   "frontier": [
@@ -234,6 +291,15 @@
         "pool",
         "transfer between",
         "open problem"
+      ]
+    },
+    {
+      "target": "S02.1",
+      "terms": [
+        "which bit",
+        "binary signal",
+        "noisy detector",
+        "which question"
       ]
     }
   ]

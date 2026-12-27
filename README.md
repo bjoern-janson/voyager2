@@ -35,6 +35,8 @@ In S01, practice changes capability even when the job fails. The outcome can als
 
 One way to separate these effects would be to give two simulated learners the same initial experience, then let one choose encounters while the other receives a balanced sample. Vary color and shape independently of heat. With equal encounter budgets, test both on the same unfamiliar combinations. Does avoidance reduce immediate harm while preserving a mistaken association with a harmless cue?
 
+**[Study 02 · Which bit is worth keeping?](which-bit.md)** With one free answer before practice, all three binary questions recover the full value of knowing the rule at full transfer. At 80% transfer, asking whether any benefit travels recovers 25% of that gain. Asking whether it follows the operator recovers 100%. The sensor is hypothetical. [Run the enumeration](study02.mjs) · [Results](results02.json)
+
 ## Study 01 · Preparing for a swap
 
 Exploratory synthetic study, 2026-12-22. The originating question came from bjarki. The model, calculations and interpretation are assistant-generated. We inspected results while refining the question. No empirical or priority claim.
